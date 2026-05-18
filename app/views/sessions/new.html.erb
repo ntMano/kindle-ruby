@@ -1,0 +1,23 @@
+<h1>Kindle Converter</h1>
+
+<% if flash[:alert].present? %>
+  <p><%= flash[:alert] %></p>
+<% end %>
+
+<% if flash[:notice].present? %>
+  <p><%= flash[:notice] %></p>
+<% end %>
+
+<%= form_with scope: :session, url: login_path do |form| %>
+  <div>
+    <%= form.label :email, "E-mail" %>
+    <%= form.email_field :email, required: true, autocomplete: "email" %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Senha" %>
+    <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+  </div>
+
+  <%= form.submit "Entrar" %>
+<% end %>

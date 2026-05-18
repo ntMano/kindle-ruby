@@ -1,0 +1,36 @@
+<h1>Painel de conversao</h1>
+
+<% if flash[:alert].present? %>
+  <p><%= flash[:alert] %></p>
+<% end %>
+
+<% if flash[:notice].present? %>
+  <p><%= flash[:notice] %></p>
+<% end %>
+
+<%= form_with url: conversions_path, multipart: true do |form| %>
+  <div>
+    <%= form.label :file, "Arquivo PDF ou DOCX" %>
+    <%= form.file_field :file, accept: ".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document", required: true %>
+  </div>
+
+  <%= form.submit "Converter para EPUB" %>
+<% end %>
+
+<% if @conversions.any? %>
+  <h2>Arquivos enviados</h2>
+
+  <ul>
+    <% @conversions.each do |conversion| %>
+      <li>
+        <%= conversion.original_filename %> - <%= conversion.status %>
+        <% if conversion.converted_file.attached? %>
+          - <%= link_to "Baixar EPUB", download_conversion_path(conversion) %>
+        <% end %>
+        - <%= button_to "Apagar", conversion_path(conversion), method: :delete %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= button_to "Sair", logout_path, method: :delete %>
